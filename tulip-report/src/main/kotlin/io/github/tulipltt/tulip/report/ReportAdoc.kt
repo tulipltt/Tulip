@@ -27,7 +27,7 @@ object ReportAdoc {
         adoc.append("""
             [cols="1,2"]
             |===
-        """.trimIndent())
+            """.trimIndent())
         adoc.append("| Description | ${actions.description}\n")
         adoc.append("| User Class | ${actions.userClass}\n")
         adoc.append("| Output File | ${actions.jsonFilename}\n")
@@ -38,7 +38,7 @@ object ReportAdoc {
         adoc.append("""
             [cols="1,2"]
             |===
-        """.trimIndent())
+            """.trimIndent())
         actions.userParams.forEach { (k, v) ->
             adoc.append("| $k | $v\n")
         }
