@@ -27,13 +27,13 @@ object ReportAdoc {
         adoc.append("""
             [cols="1,2"]
             |===
+            | Description | ${actions.description}
+            | User Class  | ${actions.userClass}
+            | Output File | ${actions.jsonFilename}
+            | Report File | ${actions.htmlFilename}
+            |===
             """.trimIndent())
-        adoc.append("\n")
-        adoc.append("| Description | ${actions.description}\n")
-        adoc.append("| User Class | ${actions.userClass}\n")
-        adoc.append("| Output File | ${actions.jsonFilename}\n")
-        adoc.append("| Report File | ${actions.htmlFilename}\n")
-        adoc.append("|===\n\n")
+        adoc.append("\n\n")
 
         adoc.append("=== User Parameters\n\n")
         adoc.append("""
@@ -41,7 +41,7 @@ object ReportAdoc {
             |===
             """.trimIndent())
         adoc.append("\n")
-        actions.userParams.forEach { (k, v) ->
+        actions.userParams.forEach { [k, v] ->
             adoc.append("| $k | $v\n")
         }
         adoc.append("|===\n\n")
