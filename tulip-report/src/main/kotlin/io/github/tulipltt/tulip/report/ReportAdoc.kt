@@ -15,14 +15,17 @@ object ReportAdoc {
      */
     fun generateAsciiDoc(reportData: ReportData): String {
         val adoc = StringBuilder()
-        adoc.append("= Benchmark Configuration Report\n")
-        adoc.append(":toc: left\n\n")
+        adoc.appendLine("= Benchmark Configuration Report")
+        adoc.appendLine(":toc: left")
+        adoc.appendLine()
+        adoc.appendLine("== Metadata")
+        adoc.appendLine()
+        adoc.appendLine("* *Version*: ${reportData.version}")
+        adoc.appendLine("* *Timestamp*: ${reportData.timestamp}")
+        adoc.appendLine()
 
-        adoc.append("== Metadata\n\n")
-        adoc.append("* *Version*: ${reportData.version}\n")
-        adoc.append("* *Timestamp*: ${reportData.timestamp}\n\n")
-
-        adoc.append("== Actions\n\n")
+        adoc.appendLine("== Actions")
+        adoc.appendLine()
         val actions = reportData.config.actions
         adoc.append("""
             [cols="1,2"]
@@ -33,26 +36,30 @@ object ReportAdoc {
             | Report File | ${actions.htmlFilename}
             |===
             """.trimIndent())
-        adoc.append("\n\n")
+        adoc.appendLine()
+        adoc.appendLine()
 
-        adoc.append("=== User Parameters\n\n")
+        adoc.appendLine("=== User Parameters")
+        adoc.appendLine()
         adoc.append("""
             [cols="1,2"]
             |===
             """.trimIndent())
         adoc.append("\n")
-        actions.userParams.forEach { [k, v] ->
-            adoc.append("| $k | $v\n")
+        for ([val k, val v] in actions.userParams) {
+            adoc.appendLine("| $k | $v")
         }
-        adoc.append("|===\n\n")
+        adoc.appendLine("|===")
+        adoc.appendLine()
 
         adoc.append("== Benchmarks\n\n")
-        reportData.config.benchmarks.forEach { (name, config) ->
-            adoc.append("=== $name\n\n")
-            adoc.append("* *Enabled*: ${config.enabled}\n")
-            adoc.append("* *APS Rate*: ${config.throughputRate}\n")
-            adoc.append("* *Workflow*: ${config.workflow}\n")
-            adoc.append("\n")
+        for ([val name, val config] in reportData.config.benchmarks) {
+            adoc.appendLine("=== $name")
+            adoc.appendLine()
+            adoc.appendLine("* *Enabled*: ${config.enabled}")
+            adoc.appendLine("* *APS Rate*: ${config.throughputRate}")
+            adoc.appendLine("* *Workflow*: ${config.workflow}")
+            adoc.appendLine()
         }
 
         return adoc.toString()
