@@ -24,7 +24,11 @@ object ReportAdoc {
 
         adoc.append("== Actions\n\n")
         val actions = reportData.config.actions
-        adoc.append("""[cols="1,2"]\n|===\n""")
+        adoc.append("""
+            [cols="1,2"]
+            |===
+            """.trimIndent())
+        adoc.append("\n")
         adoc.append("| Description | ${actions.description}\n")
         adoc.append("| User Class | ${actions.userClass}\n")
         adoc.append("| Output File | ${actions.jsonFilename}\n")
@@ -32,7 +36,11 @@ object ReportAdoc {
         adoc.append("|===\n\n")
 
         adoc.append("=== User Parameters\n\n")
-        adoc.append("""[cols="1,2"]\n|===\n""")
+        adoc.append("""
+            [cols="1,2"]
+            |===
+            """.trimIndent())
+        adoc.append("\n")
         actions.userParams.forEach { (k, v) ->
             adoc.append("| $k | $v\n")
         }
