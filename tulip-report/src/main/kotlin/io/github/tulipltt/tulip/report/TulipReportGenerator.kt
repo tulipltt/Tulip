@@ -47,7 +47,7 @@ object TulipReportGenerator {
                 val groupedResults =
                     reportData.results.groupBy {
                         it.bmName ?: "Unknown Benchmark"
-                    } as Map<String, List<BenchmarkResult>>
+                    }
                 renderSidebar(reportData, groupedResults.keys)
                 main {
                     if (warnings.isNotEmpty()) {
