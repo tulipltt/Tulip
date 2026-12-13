@@ -30,13 +30,13 @@ plugins {
   id("com.diffplug.spotless") version "8.12.0"
 
   // https://plugins.gradle.org/plugin/org.owasp.dependencycheck
-  id("org.owasp.dependencycheck") version "13.0.0"
+  id("org.owasp.dependencycheck") version "13.1.0"
 
   // https://plugins.gradle.org/plugin/com.gradleup.shadow
   // id("com.gradleup.shadow") version "9.5.1"
 
   // https://plugins.gradle.org/plugin/org.jetbrains.dokka
-  id("org.jetbrains.dokka") version "2.3.0"
+  id("org.jetbrains.dokka") version "2.3.1"
 
   jacoco
 }
@@ -112,7 +112,7 @@ dependencies {
   implementation("org.apache.commons:commons-lang3:3.22.0")
 
   // Source: https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind
-  implementation("com.fasterxml.jackson.core:jackson-databind:2.23.0")
+  implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
 
   // https://mvnrepository.com/artifact/info.picocli/picocli
   implementation("info.picocli:picocli:$picocliVersion")
