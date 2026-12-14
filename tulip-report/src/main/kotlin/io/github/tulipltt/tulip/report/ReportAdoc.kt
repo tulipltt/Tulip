@@ -78,11 +78,7 @@ object ReportAdoc {
                 .attribute("stylesheet", cssUrl)
                 .build()
 
-        try {
-            asciidoctor.requireLibrary("asciidoctor-diagram")
-        } catch (ignore: Exception) {
-            // Diagram support is optional
-        }
+        asciidoctor.requireLibrary("asciidoctor-diagram")
 
         asciidoctor.convertFile(
             File(adocPath),
