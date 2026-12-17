@@ -20,7 +20,11 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-html-jvm:0.12.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     implementation("org.hdrhistogram:HdrHistogram:2.2.2")
-    implementation("org.asciidoctor:asciidoctorj:3.0.1")
+    implementation("org.asciidoctor:asciidoctorj:3.0.1") {
+      version {
+        strictly("3.0.1")
+      }
+    }
     implementation("org.asciidoctor:asciidoctorj-diagram:3.2.1")
     implementation("org.asciidoctor:asciidoctorj-diagram-plantuml:1.2026.2")
 }

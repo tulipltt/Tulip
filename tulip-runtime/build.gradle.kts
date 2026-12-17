@@ -100,7 +100,11 @@ dependencies {
   // implementation("org.apache.httpcomponents.client5:httpclient5:5.6")
 
   // https://mvnrepository.com/artifact/org.asciidoctor/asciidoctorj
-  implementation("org.asciidoctor:asciidoctorj:3.0.1")
+  implementation("org.asciidoctor:asciidoctorj:3.0.1") {
+    version {
+      strictly("3.0.1")
+    }
+  }
 
   // https://mvnrepository.com/artifact/org.asciidoctor/asciidoctorj-diagram
   implementation("org.asciidoctor:asciidoctorj-diagram:3.2.1")
