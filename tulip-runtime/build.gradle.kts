@@ -60,8 +60,8 @@ java {
 
 val gsonVersion = "2.15.0"
 val slf4jVersion = "2.0.20"
-val logbackVersion = "1.6.8"
-val springBootVersion = "4.2.0"
+val logbackVersion = "1.6.9"
+val springBootVersion = "4.2.1"
 val picocliVersion = "4.7.7"
 val javalinVersion = "7.3.0"
 
