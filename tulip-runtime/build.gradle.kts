@@ -6,7 +6,7 @@ import com.diffplug.spotless.kotlin.KtfmtStep
 group = "io.github.tulipltt.tulip"
 
 // Extract VERSION from TulipApi.java
-val versionFile = file("src/main/java/io/github/tulipltt/tulip/api/TulipApi.java")
+val versionFile = file("src/main/java/io/github/tulipltt/tulip/api/TulipApiVersion.java")
 val versionRegex = Regex("""public static final String VERSION = "([^"]+)";""")
 val versionMatch = versionRegex.find(versionFile.readText())
 val tulipVersion: String = versionMatch?.groupValues?.get(1) ?: "unknown"
